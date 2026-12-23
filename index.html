@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,17 +55,25 @@ h1{font-weight:400;font-size:clamp(38px,7vw,68px);line-height:1.03;margin:14px 0
 .panel-brand img{width:170px;max-width:55%;height:auto}
 .panel-brand div{font:10px Arial;letter-spacing:.12em;color:#777;margin-top:5px}
 .backbtn{display:block;margin:18px auto 0;background:#173629;border:1px solid #a8874e;color:#fff4dc;padding:11px 20px;font:12px Arial;letter-spacing:.05em;cursor:pointer}
-.audio-controls{position:fixed;z-index:20;top:14px;right:14px}
+.audio-controls{position:fixed;z-index:20;top:calc(14px + env(safe-area-inset-top));right:14px}
 .audio-btn,.listen-btn{border:1px solid #c9a45e;background:#173629;color:#fff4dc;border-radius:30px;padding:10px 14px;font:12px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0004}
 .audio-btn[aria-pressed="true"]{background:#8b2933}
 .listen-btn{display:block;margin:18px auto 10px;background:#173629;color:#fff4dc}
 .audio-note{text-align:center;font:11px Arial;color:#806f55;margin:0 0 8px}
 button:focus-visible,.envelope:focus-visible,.photo:focus-visible{outline:3px solid #d7b66f;outline-offset:4px}
-@media(max-width:540px){.stage{height:285px}.envelope{height:215px}.letter-peek{padding:15px 8px}.letter-peek b{font-size:20px}.photo img{height:145px}.photo{padding:7px 7px 13px}.panel p{font-size:14px}.audio-controls{top:8px;right:8px}.audio-btn{padding:8px 11px;font-size:11px}}
+@media(max-width:540px){.stage{height:285px}.envelope{height:215px}.letter-peek{padding:15px 8px}.letter-peek b{font-size:20px}.photo img{height:145px}.photo{padding:7px 7px 13px}.panel p{font-size:14px}.audio-controls{top:calc(8px + env(safe-area-inset-top));right:8px}.audio-btn{padding:8px 11px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+
+<!-- Audio files: upload both MP3 files to the same GitHub folder as index.html -->
+<audio id="bgMusic" preload="auto" loop>
+  <source src="christmas-piano.mp3" type="audio/mpeg">
+</audio>
+<audio id="voiceAudio" preload="auto">
+  <source src="christmas-voice.mp3" type="audio/mpeg">
+</audio>
 
 <div class="audio-controls">
 <button class="audio-btn" id="musicToggle" type="button" aria-pressed="false">♫ Music: Off</button>
@@ -132,161 +139,166 @@ With appreciation for your trust and partnership.
 </div>
 
 <script>
-const envelope=document.getElementById('envelope');
-const photos=document.getElementById('photos');
-const hint=document.getElementById('hint');
-const modal=document.getElementById('messageModal');
-const musicToggle=document.getElementById('musicToggle');
-const speakButton=document.getElementById('speakButton');
-const voiceStatus=document.getElementById('voiceStatus');
+const envelope = document.getElementById('envelope');
+const photos = document.getElementById('photos');
+const hint = document.getElementById('hint');
+const modal = document.getElementById('messageModal');
+const musicToggle = document.getElementById('musicToggle');
+const speakButton = document.getElementById('speakButton');
+const voiceStatus = document.getElementById('voiceStatus');
+const bgMusic = document.getElementById('bgMusic');
+const voiceAudio = document.getElementById('voiceAudio');
 
-let opened=false,audioContext=null,musicTimer=null,musicOn=false,nextNoteTime=0,noteIndex=0;
+let opened = false;
+let musicOn = false;
 
-/* Open envelope and start the original festive melody */
-function openEnvelope(){
- if(opened)return;
- opened=true;
- envelope.classList.add('open');
- hint.textContent='✧ CLICK A PHOTO TO OPEN YOUR CHRISTMAS MESSAGE ✧';
- setTimeout(()=>photos.classList.add('show'),650);
- startMusic();
+/* Background music */
+function updateMusicButton() {
+  musicToggle.textContent = musicOn ? '♫ Music: On' : '♫ Music: Off';
+  musicToggle.setAttribute('aria-pressed', musicOn ? 'true' : 'false');
 }
-envelope.addEventListener('click',openEnvelope);
-envelope.addEventListener('keydown',e=>{
- if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}
+
+async function startMusic() {
+  if (!bgMusic || !musicOn) return;
+
+  bgMusic.volume = (!voiceAudio.paused && !voiceAudio.ended) ? 0.055 : 0.32;
+
+  try {
+    await bgMusic.play();
+  } catch (error) {
+    voiceStatus.textContent = 'Tap the Music button if background music does not start.';
+    console.log('Background music playback was blocked:', error);
+  }
+}
+
+function stopMusic() {
+  if (!bgMusic) return;
+  bgMusic.pause();
+  updateMusicButton();
+}
+
+musicToggle.addEventListener('click', async () => {
+  musicOn = !musicOn;
+
+  if (musicOn) {
+    updateMusicButton();
+    await startMusic();
+  } else {
+    stopMusic();
+  }
 });
 
-/* Original synthesized Christmas bell music */
-const melody=[
-[659.25,.28],[783.99,.28],[880,.42],[783.99,.28],
-[659.25,.28],[587.33,.42],[523.25,.28],[587.33,.28],
-[659.25,.42],[659.25,.28],[587.33,.28],[587.33,.55],
-[659.25,.28],[783.99,.28],[880,.42],[783.99,.28],
-[659.25,.28],[587.33,.42],[523.25,.28],[587.33,.28],
-[659.25,.42],[587.33,.28],[523.25,.28],[523.25,.55]
-];
+/* Open envelope and start music after the user's tap/click */
+function openEnvelope() {
+  if (opened) return;
 
-function playBell(freq,time,duration){
- if(!audioContext)return;
- const osc=audioContext.createOscillator();
- const overtone=audioContext.createOscillator();
- const gain=audioContext.createGain();
- osc.type='sine';osc.frequency.setValueAtTime(freq,time);
- overtone.type='sine';overtone.frequency.setValueAtTime(freq*2.01,time);
- gain.gain.setValueAtTime(.0001,time);
- gain.gain.exponentialRampToValueAtTime(.11,time+.018);
- gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
- osc.connect(gain);overtone.connect(gain);gain.connect(audioContext.destination);
- osc.start(time);overtone.start(time);
- osc.stop(time+duration+.03);overtone.stop(time+duration+.03);
+  opened = true;
+  envelope.classList.add('open');
+  hint.textContent = '✧ CLICK A PHOTO TO OPEN YOUR CHRISTMAS MESSAGE ✧';
+  setTimeout(() => photos.classList.add('show'), 650);
+
+  musicOn = true;
+  updateMusicButton();
+  startMusic();
 }
 
-function scheduleMusic(){
- if(!musicOn||!audioContext)return;
- while(nextNoteTime<audioContext.currentTime+.8){
-  const [freq,duration]=melody[noteIndex];
-  playBell(freq,nextNoteTime,duration);
-  nextNoteTime+=.43;
-  noteIndex=(noteIndex+1)%melody.length;
- }
+envelope.addEventListener('click', openEnvelope);
+envelope.addEventListener('keydown', event => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    openEnvelope();
+  }
+});
+
+/* English voice greeting from the supplied MP3 file */
+function restoreMusicVolume() {
+  if (musicOn && bgMusic && !bgMusic.paused) {
+    bgMusic.volume = 0.32;
+  }
 }
 
-async function startMusic(){
- try{
-  const AudioClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioClass){musicToggle.textContent='♫ Music unavailable';return;}
-  if(!audioContext)audioContext=new AudioClass();
-  await audioContext.resume();
-  if(musicOn)return;
-  musicOn=true;
-  nextNoteTime=audioContext.currentTime+.05;
-  scheduleMusic();
-  musicTimer=setInterval(scheduleMusic,200);
-  musicToggle.textContent='♫ Music: On';
-  musicToggle.setAttribute('aria-pressed','true');
- }catch(e){musicToggle.textContent='♫ Tap to enable music';}
+function stopVoice() {
+  if (!voiceAudio) return;
+
+  voiceAudio.pause();
+  voiceAudio.currentTime = 0;
+  restoreMusicVolume();
+
+  speakButton.textContent = '▶ Listen to Our Christmas Message';
+  voiceStatus.textContent = 'Tap to hear our English Christmas greeting.';
 }
 
-async function stopMusic(){
- musicOn=false;
- if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
- if(audioContext&&audioContext.state==='running')await audioContext.suspend();
- musicToggle.textContent='♫ Music: Off';
- musicToggle.setAttribute('aria-pressed','false');
+async function playVoice() {
+  if (!voiceAudio) return;
+
+  voiceAudio.pause();
+  voiceAudio.currentTime = 0;
+
+  if (musicOn && bgMusic && !bgMusic.paused) {
+    bgMusic.volume = 0.055;
+  }
+
+  try {
+    await voiceAudio.play();
+    speakButton.textContent = '■ Stop Voice Message';
+    voiceStatus.textContent = 'Playing our Christmas greeting.';
+  } catch (error) {
+    restoreMusicVolume();
+    speakButton.textContent = '▶ Listen to Our Christmas Message';
+    voiceStatus.textContent = 'Voice playback could not start. Please tap Listen again.';
+    console.log('Voice playback failed:', error);
+  }
 }
-musicToggle.addEventListener('click',()=>musicOn?stopMusic():startMusic());
+
+voiceAudio.addEventListener('ended', () => {
+  restoreMusicVolume();
+  speakButton.textContent = '▶ Listen to Our Christmas Message';
+  voiceStatus.textContent = 'Message finished. You can listen again.';
+});
+
+voiceAudio.addEventListener('pause', restoreMusicVolume);
 
 /* Photo message modal */
-function showMessage(){modal.classList.add('show');}
-function closeMessage(){
- modal.classList.remove('show');
- stopSpeech();
+function showMessage() {
+  modal.classList.add('show');
+  playVoice();
 }
-document.querySelectorAll('.photo').forEach(photo=>{
- photo.addEventListener('click',showMessage);
- photo.addEventListener('keydown',e=>{
-  if(e.key==='Enter'||e.key===' '){e.preventDefault();showMessage();}
- });
+
+function closeMessage() {
+  modal.classList.remove('show');
+  stopVoice();
+}
+
+document.querySelectorAll('.photo').forEach(photo => {
+  photo.addEventListener('click', showMessage);
+  photo.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      showMessage();
+    }
+  });
 });
 
-/* English voice greeting using the browser's speech synthesis */
-function stopSpeech(){
- if('speechSynthesis'in window)window.speechSynthesis.cancel();
- speakButton.textContent='▶ Listen to Our Christmas Message';
- voiceStatus.textContent='Tap to hear our English Christmas greeting.';
-}
-
-function speakMessage(){
- if(!('speechSynthesis'in window)){
-  voiceStatus.textContent='Voice playback is not supported. Please try Chrome, Edge or Safari.';
-  return;
- }
- window.speechSynthesis.cancel();
- const message=[
- 'Dear PEARL LABORATORY SUPPLIES LLC Team.',
- 'Merry Christmas and warm season’s greetings!',
- 'All of us at TNJONE sincerely appreciate your trust and partnership this year. It has been a pleasure working with you on calcium chloride and magnesium chloride supply.',
- 'May this festive season bring you joy, peace and good health. We look forward to continuing our reliable cooperation and supporting your business in 2027.',
- 'Wishing your company every success in the new year.',
- 'Best regards, TNJONE.'
- ].join(' ');
-
- const speech=new SpeechSynthesisUtterance(message);
- speech.lang='en-US';
- speech.rate=.88;
- speech.pitch=1;
- speech.volume=1;
-
- const voices=window.speechSynthesis.getVoices();
- const voice=voices.find(v=>/^en-US/i.test(v.lang)&&/natural|neural|premium|google|microsoft/i.test(v.name))
- ||voices.find(v=>/^en-US/i.test(v.lang))
- ||voices.find(v=>/^en/i.test(v.lang));
- if(voice)speech.voice=voice;
-
- speech.onstart=()=>{
-  speakButton.textContent='■ Stop Voice Message';
-  voiceStatus.textContent=voice?'Playing English voice: '+voice.name:'Playing the default English voice on this device.';
- };
- speech.onend=()=>{
-  speakButton.textContent='▶ Listen to Our Christmas Message';
-  voiceStatus.textContent='Message finished. You can listen again.';
- };
- speech.onerror=()=>{
-  speakButton.textContent='▶ Listen to Our Christmas Message';
-  voiceStatus.textContent='Voice playback could not start. Please try again.';
- };
- window.speechSynthesis.speak(speech);
-}
-
-speakButton.addEventListener('click',()=>{
- if('speechSynthesis'in window&&window.speechSynthesis.speaking)stopSpeech();
- else speakMessage();
+speakButton.addEventListener('click', () => {
+  if (!voiceAudio.paused && !voiceAudio.ended) {
+    stopVoice();
+  } else {
+    playVoice();
+  }
 });
 
-document.getElementById('close').addEventListener('click',closeMessage);
-document.getElementById('back').addEventListener('click',closeMessage);
-modal.addEventListener('click',e=>{if(e.target===modal)closeMessage();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMessage();});
+document.getElementById('close').addEventListener('click', closeMessage);
+document.getElementById('back').addEventListener('click', closeMessage);
+modal.addEventListener('click', event => {
+  if (event.target === modal) closeMessage();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && modal.classList.contains('show')) {
+    closeMessage();
+  }
+});
+
+updateMusicButton();
 </script>
 </body>
 </html>
