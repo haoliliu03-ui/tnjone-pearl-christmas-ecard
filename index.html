@@ -1,37 +1,292 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10251d">
 <title>Merry Christmas | TNJONE × PEARL LABORATORY SUPPLIES LLC</title>
 <style>
-:root{--forest:#10271e;--forest2:#1d3b2c;--gold:#d7b66f;--cream:#fff7e7;--red:#8b2933;--ink:#27372e}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 25%,#31543b 0,transparent 48%),linear-gradient(145deg,#07140e,var(--forest) 55%,#08150f);overflow-x:hidden}
+:root{--forest:#10271e;--gold:#d7b66f;--cream:#fff7e7;--red:#8b2933;--ink:#27372e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 25%,#31543b 0,transparent 48%),linear-gradient(145deg,#07140e,var(--forest) 55%,#08150f);overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#f4d994 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:57px 57px,91px 91px;background-position:0 0,22px 31px;animation:snow 22s linear infinite}
-@keyframes snow{to{background-position:0 500px,22px 531px}}.wrap{width:min(960px,100%);margin:auto;padding:34px 18px 48px;text-align:center;position:relative;z-index:1}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}h1{font-weight:400;font-size:clamp(38px,7vw,68px);line-height:1.03;margin:14px 0 9px}.intro{color:#e8dcc1;font-size:15px;margin:0 0 16px}.stage{height:320px;display:grid;place-items:center;perspective:1100px}.envelope{width:min(440px,88vw);height:250px;position:relative;transform-style:preserve-3d;cursor:pointer;filter:drop-shadow(0 25px 24px #0007);transition:transform .45s}.envelope:hover{transform:translateY(-6px)}.back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,#f0dfb8,#b69455);border:1px solid #f4dfa9}.letter-peek{position:absolute;z-index:1;left:7%;width:86%;height:84%;bottom:5%;background:linear-gradient(145deg,#fff9e9,#e8dcc1);color:var(--ink);padding:22px 12px;box-shadow:0 4px 16px #0003;transition:transform 1s .18s ease}.letter-peek b{display:block;color:var(--red);font-size:24px;font-weight:400;margin:8px}.letter-peek small{font:10px Arial;letter-spacing:.2em;color:#777}.front{position:absolute;z-index:3;inset:0;border-radius:8px;background:linear-gradient(145deg,#c6a66a,#eddbad 48%,#ad8a4e);clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%)}.flap{position:absolute;z-index:4;inset:0 0 auto;height:66%;background:linear-gradient(160deg,#f5e5c3,#b79556);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s ease;backface-visibility:hidden}.seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#f6e3b3;background:radial-gradient(circle at 35% 30%,#bd5556,#681a24 72%);border:2px solid var(--gold);font-size:26px;box-shadow:0 3px 10px #411b1b99}.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .letter-peek{transform:translateY(-145px)}.hint{font:11px Arial;letter-spacing:.17em;color:#e7d7b5;margin-top:-6px}.photos{display:none;margin:20px auto 0}.photos.show{display:block;animation:rise .9s both}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}.photo-grid{display:flex;justify-content:center;gap:clamp(16px,4vw,34px);flex-wrap:wrap}.photo{width:min(290px,43vw);min-width:150px;padding:10px 10px 16px;background:#f7f0df;color:#344238;border:1px solid #d9c99e;box-shadow:0 15px 36px #0008;cursor:pointer;transform:rotate(-3deg);transition:transform .3s,box-shadow .3s}.photo:nth-child(2){transform:rotate(3deg) translateY(12px)}.photo:hover,.photo:focus{transform:translateY(-9px) rotate(0);box-shadow:0 22px 44px #0009;outline:2px solid var(--gold);outline-offset:3px}.photo img{width:100%;height:190px;object-fit:cover;display:block}.caption{font-size:17px;margin:11px 0 0}.tap{font:9px Arial;letter-spacing:.14em;color:#777d6d;margin-top:5px}.footer{margin:35px auto 0;color:#e7d8b9;font-size:14px;line-height:1.7}.brand{margin:17px auto 0}.brand img{width:min(220px,55vw);height:auto;max-height:58px;object-fit:contain}.brand small{display:block;font:10px Arial;letter-spacing:.14em;color:#d9c99e;margin-top:7px}
-.modal{display:none;position:fixed;z-index:10;inset:0;padding:18px;background:#020a06d9;backdrop-filter:blur(8px);place-items:center}.modal.show{display:grid}.panel{width:min(600px,100%);max-height:min(88vh,850px);overflow:auto;background:linear-gradient(145deg,#fff9eb,#e9ddc3);color:var(--ink);border:1px solid #d4b66f;padding:clamp(23px,5vw,42px);box-shadow:0 22px 75px #0009;position:relative;text-align:left}.panel .eyebrow{text-align:center;color:#98763b}.panel h2{text-align:center;font-size:clamp(27px,5vw,38px);font-weight:400;color:#812a32;margin:12px 0 22px}.panel p{font-size:16px;line-height:1.75;margin:0 0 13px}.panel .greeting{text-align:center;font-weight:600}.signoff{margin-top:20px!important}.close{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#735d40;font-size:27px;cursor:pointer;padding:3px 10px}.panel-brand{text-align:center;margin-top:26px}.panel-brand img{width:170px;max-width:55%;height:auto}.panel-brand div{font:10px Arial;letter-spacing:.12em;color:#777;margin-top:5px}.backbtn{display:block;margin:22px auto 0;background:#173629;border:1px solid #a8874e;color:#fff4dc;padding:11px 20px;font:12px Arial;letter-spacing:.05em;cursor:pointer}
-@media(max-width:540px){.stage{height:285px}.envelope{height:215px}.letter-peek{padding:15px 8px}.letter-peek b{font-size:20px}.photo img{height:145px}.photo{padding:7px 7px 13px}.panel p{font-size:14px}}
-</style></head><body>
-<main class="wrap"><div class="eyebrow">A festive greeting from TNJONE · 2026</div><h1>Merry Christmas</h1><p class="intro">A special message for our valued partners Mr.SHAHNWAZ at PEARL LABORATORY SUPPLIES LLC</p>
-<section class="stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open Christmas envelope"><div class="back"></div><div class="letter-peek"><small>WITH WARMEST WISHES</small><b>Merry Christmas<br>& Happy New Year</b><small>To our valued partners</small></div><div class="flap"></div><div class="front"></div><div class="seal">✦</div></div></section>
+@keyframes snow{to{background-position:0 500px,22px 531px}}
+.wrap{width:min(960px,100%);margin:auto;padding:34px 18px 48px;text-align:center;position:relative;z-index:1}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+h1{font-weight:400;font-size:clamp(38px,7vw,68px);line-height:1.03;margin:14px 0 9px}
+.intro{color:#e8dcc1;font-size:15px;margin:0 0 16px}
+.stage{height:320px;display:grid;place-items:center;perspective:1100px}
+.envelope{width:min(440px,88vw);height:250px;position:relative;transform-style:preserve-3d;cursor:pointer;filter:drop-shadow(0 25px 24px #0007);transition:transform .45s}
+.envelope:hover{transform:translateY(-6px)}
+.back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,#f0dfb8,#b69455);border:1px solid #f4dfa9}
+.letter-peek{position:absolute;z-index:1;left:7%;width:86%;height:84%;bottom:5%;background:linear-gradient(145deg,#fff9e9,#e8dcc1);color:var(--ink);padding:22px 12px;box-shadow:0 4px 16px #0003;transition:transform 1s .18s ease}
+.letter-peek b{display:block;color:var(--red);font-size:24px;font-weight:400;margin:8px}
+.letter-peek small{font:10px Arial;letter-spacing:.2em;color:#777}
+.front{position:absolute;z-index:3;inset:0;border-radius:8px;background:linear-gradient(145deg,#c6a66a,#eddbad 48%,#ad8a4e);clip-path:polygon(0 0,50% 59%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;z-index:4;inset:0 0 auto;height:66%;background:linear-gradient(160deg,#f5e5c3,#b79556);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .85s ease;backface-visibility:hidden}
+.seal{position:absolute;z-index:5;left:50%;top:54%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#f6e3b3;background:radial-gradient(circle at 35% 30%,#bd5556,#681a24 72%);border:2px solid var(--gold);font-size:26px;box-shadow:0 3px 10px #411b1b99}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .letter-peek{transform:translateY(-145px)}
+.hint{font:11px Arial;letter-spacing:.17em;color:#e7d7b5;margin-top:-6px}
+.photos{display:none;margin:20px auto 0}
+.photos.show{display:block;animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+.photo-grid{display:flex;justify-content:center;gap:clamp(16px,4vw,34px);flex-wrap:wrap}
+.photo{width:min(290px,43vw);min-width:150px;padding:10px 10px 16px;background:#f7f0df;color:#344238;border:1px solid #d9c99e;box-shadow:0 15px 36px #0008;cursor:pointer;transform:rotate(-3deg);transition:transform .3s,box-shadow .3s}
+.photo:nth-child(2){transform:rotate(3deg) translateY(12px)}
+.photo:hover,.photo:focus{transform:translateY(-9px) rotate(0);box-shadow:0 22px 44px #0009;outline:2px solid var(--gold);outline-offset:3px}
+.photo img{width:100%;height:190px;object-fit:cover;display:block}
+.caption{font-size:17px;margin:11px 0 0}
+.tap{font:9px Arial;letter-spacing:.14em;color:#777d6d;margin-top:5px}
+.footer{margin:35px auto 0;color:#e7d8b9;font-size:14px;line-height:1.7}
+.brand{margin:17px auto 0}
+.brand img{width:min(220px,55vw);height:auto;max-height:58px;object-fit:contain}
+.brand small{display:block;font:10px Arial;letter-spacing:.14em;color:#d9c99e;margin-top:7px}
+.modal{display:none;position:fixed;z-index:10;inset:0;padding:18px;background:#020a06d9;backdrop-filter:blur(8px);place-items:center}
+.modal.show{display:grid}
+.panel{width:min(600px,100%);max-height:min(88vh,850px);overflow:auto;background:linear-gradient(145deg,#fff9eb,#e9ddc3);color:var(--ink);border:1px solid #d4b66f;padding:clamp(23px,5vw,42px);box-shadow:0 22px 75px #0009;position:relative;text-align:left}
+.panel .eyebrow{text-align:center;color:#98763b}
+.panel h2{text-align:center;font-size:clamp(27px,5vw,38px);font-weight:400;color:#812a32;margin:12px 0 22px}
+.panel p{font-size:16px;line-height:1.75;margin:0 0 13px}
+.panel .greeting{text-align:center;font-weight:600}
+.signoff{margin-top:20px!important}
+.close{position:absolute;right:10px;top:8px;border:0;background:transparent;color:#735d40;font-size:27px;cursor:pointer;padding:3px 10px}
+.panel-brand{text-align:center;margin-top:26px}
+.panel-brand img{width:170px;max-width:55%;height:auto}
+.panel-brand div{font:10px Arial;letter-spacing:.12em;color:#777;margin-top:5px}
+.backbtn{display:block;margin:18px auto 0;background:#173629;border:1px solid #a8874e;color:#fff4dc;padding:11px 20px;font:12px Arial;letter-spacing:.05em;cursor:pointer}
+.audio-controls{position:fixed;z-index:20;top:14px;right:14px}
+.audio-btn,.listen-btn{border:1px solid #c9a45e;background:#173629;color:#fff4dc;border-radius:30px;padding:10px 14px;font:12px Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0004}
+.audio-btn[aria-pressed="true"]{background:#8b2933}
+.listen-btn{display:block;margin:18px auto 10px;background:#173629;color:#fff4dc}
+.audio-note{text-align:center;font:11px Arial;color:#806f55;margin:0 0 8px}
+button:focus-visible,.envelope:focus-visible,.photo:focus-visible{outline:3px solid #d7b66f;outline-offset:4px}
+@media(max-width:540px){.stage{height:285px}.envelope{height:215px}.letter-peek{padding:15px 8px}.letter-peek b{font-size:20px}.photo img{height:145px}.photo{padding:7px 7px 13px}.panel p{font-size:14px}.audio-controls{top:8px;right:8px}.audio-btn{padding:8px 11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="audio-controls">
+<button class="audio-btn" id="musicToggle" type="button" aria-pressed="false">♫ Music: Off</button>
+</div>
+
+<main class="wrap">
+<div class="eyebrow">A festive greeting from TNJONE · 2026</div>
+<h1>Merry Christmas</h1>
+<p class="intro">A special message for our valued partners at PEARL LABORATORY SUPPLIES LLC</p>
+
+<section class="stage">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open Christmas envelope">
+<div class="back"></div>
+<div class="letter-peek"><small>WITH WARMEST WISHES</small><b>Merry Christmas<br>&amp; Happy New Year</b><small>To our valued partners</small></div>
+<div class="flap"></div><div class="front"></div><div class="seal">✦</div>
+</div>
+</section>
+
 <div class="hint" id="hint">✧ CLICK THE ENVELOPE TO OPEN ✧</div>
-<section class="photos" id="photos"><div class="photo-grid">
-<article class="photo" data-photo="1" role="button" tabindex="0" aria-label="Open Christmas message"><img src="photo1.jpg" alt="TNJONE team with visiting customer"><div class="caption">A Valued Partnership</div><div class="tap">CLICK TO READ OUR MESSAGE</div></article>
-<article class="photo" data-photo="2" role="button" tabindex="0" aria-label="Open Christmas message"><img src="photo2.jpg" alt="A memorable visit to TNJONE"><div class="caption">Memories Together</div><div class="tap">CLICK TO READ OUR MESSAGE</div></article>
-</div></section>
-<div class="footer">With appreciation for your trust and partnership.<div class="brand"><img src="logo.webp" alt="TNJONE logo"><small>SHAANXI TNJONE PHARMACEUTICAL CO., LTD.</small></div></div></main>
-<div class="modal" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageTitle"><article class="panel"><button class="close" id="close" aria-label="Close">×</button><div class="eyebrow">A Christmas message from TNJONE</div><h2 id="messageTitle">Season’s Greetings</h2>
-<p class="greeting">Dear Mr.SHAHNWAZ,(PEARL LABORATORY SUPPLIES LLC Team),</p>
+
+<section class="photos" id="photos">
+<div class="photo-grid">
+<article class="photo" role="button" tabindex="0" aria-label="Open Christmas message">
+<img src="photo1.jpg" alt="TNJONE team with visiting customer">
+<div class="caption">A Valued Partnership</div>
+<div class="tap">CLICK TO READ OUR MESSAGE</div>
+</article>
+<article class="photo" role="button" tabindex="0" aria-label="Open Christmas message">
+<img src="photo2.jpg" alt="A memorable visit to TNJONE">
+<div class="caption">Memories Together</div>
+<div class="tap">CLICK TO READ OUR MESSAGE</div>
+</article>
+</div>
+</section>
+
+<div class="footer">
+With appreciation for your trust and partnership.
+<div class="brand"><img src="logo.webp" alt="TNJONE logo"><small>SHAANXI TNJONE PHARMACEUTICAL CO., LTD.</small></div>
+</div>
+</main>
+
+<div class="modal" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+<article class="panel">
+<button class="close" id="close" aria-label="Close" type="button">×</button>
+<div class="eyebrow">A Christmas message from TNJONE</div>
+<h2 id="messageTitle">Season’s Greetings</h2>
+
+<div id="spokenMessage">
+<p class="greeting">Dear PEARL LABORATORY SUPPLIES LLC Team,</p>
 <p>Merry Christmas and warm season’s greetings!</p>
 <p>All of us at TNJONE sincerely appreciate your trust and partnership this year. It has been a pleasure working with you on calcium chloride and magnesium chloride supply.</p>
 <p>May this festive season bring you joy, peace and good health. We look forward to continuing our reliable cooperation and supporting your business in 2027.</p>
 <p>Wishing your company every success in the new year.</p>
-<p class="signoff">Best regards,<br><strong>ANNA</strong></p>
-<div class="panel-brand"><img src="logo.webp" alt="TNJONE logo"><div>SHAANXI TNJONE PHARMACEUTICAL CO., LTD.</div></div><button class="backbtn" id="back">BACK TO PHOTOS</button></article></div>
+<p class="signoff">Best regards,<br><strong>TNJONE</strong></p>
+</div>
+
+<button class="listen-btn" id="speakButton" type="button">▶ Listen to Our Christmas Message</button>
+<p class="audio-note" id="voiceStatus" aria-live="polite">Tap to hear our English Christmas greeting.</p>
+
+<div class="panel-brand"><img src="logo.webp" alt="TNJONE logo"><div>SHAANXI TNJONE PHARMACEUTICAL CO., LTD.</div></div>
+<button class="backbtn" id="back" type="button">BACK TO PHOTOS</button>
+</article>
+</div>
+
 <script>
-const envelope=document.getElementById('envelope'),photos=document.getElementById('photos'),hint=document.getElementById('hint'),modal=document.getElementById('messageModal');let opened=false;
-function openEnvelope(){if(opened)return;opened=true;envelope.classList.add('open');hint.textContent='✧ CLICK A PHOTO TO OPEN YOUR CHRISTMAS MESSAGE ✧';setTimeout(()=>photos.classList.add('show'),650)}
-envelope.addEventListener('click',openEnvelope);envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
-function showMessage(){modal.classList.add('show')}function closeMessage(){modal.classList.remove('show')}
-document.querySelectorAll('.photo').forEach(el=>{el.addEventListener('click',showMessage);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showMessage()}})});
-document.getElementById('close').addEventListener('click',closeMessage);document.getElementById('back').addEventListener('click',closeMessage);modal.addEventListener('click',e=>{if(e.target===modal)closeMessage()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMessage()});
-</script></body></html>
+const envelope=document.getElementById('envelope');
+const photos=document.getElementById('photos');
+const hint=document.getElementById('hint');
+const modal=document.getElementById('messageModal');
+const musicToggle=document.getElementById('musicToggle');
+const speakButton=document.getElementById('speakButton');
+const voiceStatus=document.getElementById('voiceStatus');
+
+let opened=false,audioContext=null,musicTimer=null,musicOn=false,nextNoteTime=0,noteIndex=0;
+
+/* Open envelope and start the original festive melody */
+function openEnvelope(){
+ if(opened)return;
+ opened=true;
+ envelope.classList.add('open');
+ hint.textContent='✧ CLICK A PHOTO TO OPEN YOUR CHRISTMAS MESSAGE ✧';
+ setTimeout(()=>photos.classList.add('show'),650);
+ startMusic();
+}
+envelope.addEventListener('click',openEnvelope);
+envelope.addEventListener('keydown',e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope();}
+});
+
+/* Original synthesized Christmas bell music */
+const melody=[
+[659.25,.28],[783.99,.28],[880,.42],[783.99,.28],
+[659.25,.28],[587.33,.42],[523.25,.28],[587.33,.28],
+[659.25,.42],[659.25,.28],[587.33,.28],[587.33,.55],
+[659.25,.28],[783.99,.28],[880,.42],[783.99,.28],
+[659.25,.28],[587.33,.42],[523.25,.28],[587.33,.28],
+[659.25,.42],[587.33,.28],[523.25,.28],[523.25,.55]
+];
+
+function playBell(freq,time,duration){
+ if(!audioContext)return;
+ const osc=audioContext.createOscillator();
+ const overtone=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+ osc.type='sine';osc.frequency.setValueAtTime(freq,time);
+ overtone.type='sine';overtone.frequency.setValueAtTime(freq*2.01,time);
+ gain.gain.setValueAtTime(.0001,time);
+ gain.gain.exponentialRampToValueAtTime(.11,time+.018);
+ gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+ osc.connect(gain);overtone.connect(gain);gain.connect(audioContext.destination);
+ osc.start(time);overtone.start(time);
+ osc.stop(time+duration+.03);overtone.stop(time+duration+.03);
+}
+
+function scheduleMusic(){
+ if(!musicOn||!audioContext)return;
+ while(nextNoteTime<audioContext.currentTime+.8){
+  const [freq,duration]=melody[noteIndex];
+  playBell(freq,nextNoteTime,duration);
+  nextNoteTime+=.43;
+  noteIndex=(noteIndex+1)%melody.length;
+ }
+}
+
+async function startMusic(){
+ try{
+  const AudioClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioClass){musicToggle.textContent='♫ Music unavailable';return;}
+  if(!audioContext)audioContext=new AudioClass();
+  await audioContext.resume();
+  if(musicOn)return;
+  musicOn=true;
+  nextNoteTime=audioContext.currentTime+.05;
+  scheduleMusic();
+  musicTimer=setInterval(scheduleMusic,200);
+  musicToggle.textContent='♫ Music: On';
+  musicToggle.setAttribute('aria-pressed','true');
+ }catch(e){musicToggle.textContent='♫ Tap to enable music';}
+}
+
+async function stopMusic(){
+ musicOn=false;
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;}
+ if(audioContext&&audioContext.state==='running')await audioContext.suspend();
+ musicToggle.textContent='♫ Music: Off';
+ musicToggle.setAttribute('aria-pressed','false');
+}
+musicToggle.addEventListener('click',()=>musicOn?stopMusic():startMusic());
+
+/* Photo message modal */
+function showMessage(){modal.classList.add('show');}
+function closeMessage(){
+ modal.classList.remove('show');
+ stopSpeech();
+}
+document.querySelectorAll('.photo').forEach(photo=>{
+ photo.addEventListener('click',showMessage);
+ photo.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();showMessage();}
+ });
+});
+
+/* English voice greeting using the browser's speech synthesis */
+function stopSpeech(){
+ if('speechSynthesis'in window)window.speechSynthesis.cancel();
+ speakButton.textContent='▶ Listen to Our Christmas Message';
+ voiceStatus.textContent='Tap to hear our English Christmas greeting.';
+}
+
+function speakMessage(){
+ if(!('speechSynthesis'in window)){
+  voiceStatus.textContent='Voice playback is not supported. Please try Chrome, Edge or Safari.';
+  return;
+ }
+ window.speechSynthesis.cancel();
+ const message=[
+ 'Dear PEARL LABORATORY SUPPLIES LLC Team.',
+ 'Merry Christmas and warm season’s greetings!',
+ 'All of us at TNJONE sincerely appreciate your trust and partnership this year. It has been a pleasure working with you on calcium chloride and magnesium chloride supply.',
+ 'May this festive season bring you joy, peace and good health. We look forward to continuing our reliable cooperation and supporting your business in 2027.',
+ 'Wishing your company every success in the new year.',
+ 'Best regards, TNJONE.'
+ ].join(' ');
+
+ const speech=new SpeechSynthesisUtterance(message);
+ speech.lang='en-US';
+ speech.rate=.88;
+ speech.pitch=1;
+ speech.volume=1;
+
+ const voices=window.speechSynthesis.getVoices();
+ const voice=voices.find(v=>/^en-US/i.test(v.lang)&&/natural|neural|premium|google|microsoft/i.test(v.name))
+ ||voices.find(v=>/^en-US/i.test(v.lang))
+ ||voices.find(v=>/^en/i.test(v.lang));
+ if(voice)speech.voice=voice;
+
+ speech.onstart=()=>{
+  speakButton.textContent='■ Stop Voice Message';
+  voiceStatus.textContent=voice?'Playing English voice: '+voice.name:'Playing the default English voice on this device.';
+ };
+ speech.onend=()=>{
+  speakButton.textContent='▶ Listen to Our Christmas Message';
+  voiceStatus.textContent='Message finished. You can listen again.';
+ };
+ speech.onerror=()=>{
+  speakButton.textContent='▶ Listen to Our Christmas Message';
+  voiceStatus.textContent='Voice playback could not start. Please try again.';
+ };
+ window.speechSynthesis.speak(speech);
+}
+
+speakButton.addEventListener('click',()=>{
+ if('speechSynthesis'in window&&window.speechSynthesis.speaking)stopSpeech();
+ else speakMessage();
+});
+
+document.getElementById('close').addEventListener('click',closeMessage);
+document.getElementById('back').addEventListener('click',closeMessage);
+modal.addEventListener('click',e=>{if(e.target===modal)closeMessage();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMessage();});
+</script>
+</body>
+</html>
